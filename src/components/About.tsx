@@ -22,8 +22,8 @@ export default function About() {
           <SectionHeader title="About" />
           <div className="space-y-6 text-stone-600 dark:text-cream-200 leading-loose text-base sm:text-lg font-light">
             <p>
-              I'm a Computer Science student at the University of Florida and a Software Development Intern at
-              Amazon Web Services on the Applied AI team, with a passion for creating high-performance solutions.
+              I'm a Computer Science student at the University of Florida and a former Software Development Engineer
+              Intern at Amazon Web Services in AWS Agentic AI, with a passion for creating high-performance solutions.
               I've shipped production APIs serving 2.5M daily users at Capital One and optimized systems by 96.67% at Honeywell. My expertise spans full-stack development, machine learning, and mobile applications.
             </p>
             <p>
