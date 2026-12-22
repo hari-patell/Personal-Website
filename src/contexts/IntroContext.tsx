@@ -17,6 +17,8 @@ const IntroContext = createContext<IntroCtx>({
 export function IntroProvider({ children }: { children: ReactNode }) {
   const [phase, setPhase] = useState<Phase>(() => {
     if (typeof window === 'undefined') return 'done'
+    // A link straight to a section (/#projects) shouldn't stop at the intro
+    if (window.location.hash) return 'done'
     return sessionStorage.getItem('introSeen') ? 'done' : 'enter'
   })
 

@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { lazy, Suspense, useEffect, useRef } from 'react'
 import { SpeedInsights } from '@vercel/speed-insights/react'
 import { Analytics } from '@vercel/analytics/react'
 import Navigation from './components/Navigation'
@@ -9,6 +9,9 @@ import Experience from './components/Experience'
 import Projects from './components/Projects'
 import Footer from './components/Footer'
 import { IntroProvider, useIntro } from './contexts/IntroContext'
+
+// Loaded only on blog pages, so posts don't weigh down the homepage
+const Blog = lazy(() => import('./components/Blog'))
 
 const sections = ['home', 'about', 'skills', 'experience', 'projects']
 
@@ -24,6 +27,13 @@ function AppContent() {
     document.body.style.overflow = introActive ? 'hidden' : ''
     return () => { document.body.style.overflow = '' }
   }, [introActive])
+
+  // Links from the blog point at sections, e.g. /#projects. The browser looks
+  // for them before React has rendered, so scroll there once they exist.
+  useEffect(() => {
+    const id = window.location.hash.slice(1)
+    if (id) document.getElementById(id)?.scrollIntoView({ behavior: 'instant' })
+  }, [])
 
   return (
     <div className="relative min-h-screen w-full bg-cream-100 dark:bg-darkBg text-stone-900 dark:text-cream-100 font-sans overflow-x-hidden">
@@ -49,7 +59,28 @@ function AppContent() {
   )
 }
 
+function BlogContent({ slug }: { slug: string }) {
+  return (
+    <div className="relative min-h-screen w-full flex flex-col bg-cream-100 dark:bg-darkBg text-stone-900 dark:text-cream-100 font-sans overflow-x-hidden">
+      <Navigation sections={sections} isBlog />
+      <main className="flex-1 w-full max-w-2xl mx-auto px-6 pt-32 sm:pt-40 pb-12">
+        <Suspense fallback={null}>
+          <Blog slug={slug} />
+        </Suspense>
+      </main>
+      <Footer />
+      <SpeedInsights />
+      <Analytics />
+    </div>
+  )
+}
+
 export default function App() {
+  // Pages are separate documents joined by ordinary links, so the path never
+  // changes while the app is running
+  const blogPath = /^\/blog(?:\/(.*?))?\/*$/.exec(window.location.pathname)
+  if (blogPath) return <BlogContent slug={blogPath[1] ?? ''} />
+
   return (
     <IntroProvider>
       <AppContent />

@@ -5,10 +5,12 @@ import { Menu, X, Sun, Moon } from 'lucide-react'
 
 interface NavigationProps {
   sections: string[]
+  /** On blog pages, sections link back to the homepage instead of scrolling */
+  isBlog?: boolean
 }
 
-export default function Navigation({ sections }: NavigationProps) {
-  const [activeSection, setActiveSection] = useState('home')
+export default function Navigation({ sections, isBlog = false }: NavigationProps) {
+  const [activeSection, setActiveSection] = useState(isBlog ? 'blog' : 'home')
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const { isScrolled } = useScrollPosition()
   const { isDark, toggleTheme } = useTheme()
@@ -85,6 +87,43 @@ export default function Navigation({ sections }: NavigationProps) {
         : 'text-stone-500 dark:text-cream-300 hover:text-stone-900 dark:hover:text-cream-100'
     }`
 
+  const renderItems = (itemClasses: string, tabIndex?: number) => (
+    <>
+      {sections.map((section) => {
+        const label = section.charAt(0).toUpperCase() + section.slice(1)
+        const className = `${itemClasses} ${navButtonClasses(section)}`
+        return isBlog ? (
+          <a
+            key={section}
+            href={section === 'home' ? '/' : `/#${section}`}
+            tabIndex={tabIndex}
+            className={className}
+          >
+            {label}
+          </a>
+        ) : (
+          <button
+            key={section}
+            onClick={() => scrollToSection(section)}
+            tabIndex={tabIndex}
+            aria-current={activeSection === section ? 'true' : undefined}
+            className={className}
+          >
+            {label}
+          </button>
+        )
+      })}
+      <a
+        href="/blog"
+        tabIndex={tabIndex}
+        aria-current={isBlog ? 'true' : undefined}
+        className={`${itemClasses} ${navButtonClasses('blog')}`}
+      >
+        Blog
+      </a>
+    </>
+  )
+
   return (
     <>
       <nav
@@ -101,16 +140,7 @@ export default function Navigation({ sections }: NavigationProps) {
               Hari Patel
             </span>
             <div className="hidden md:flex items-center gap-1">
-              {sections.map((section) => (
-                <button
-                  key={section}
-                  onClick={() => scrollToSection(section)}
-                  aria-current={activeSection === section ? 'true' : undefined}
-                  className={`px-3 py-2 ${navButtonClasses(section)}`}
-                >
-                  {section.charAt(0).toUpperCase() + section.slice(1)}
-                </button>
-              ))}
+              {renderItems('px-3 py-2')}
             </div>
             <div className="flex items-center gap-1">
               <button
@@ -152,16 +182,7 @@ export default function Navigation({ sections }: NavigationProps) {
           }`}
           style={{ paddingTop: 'env(safe-area-inset-top)', paddingBottom: 'env(safe-area-inset-bottom)' }}
         >
-          {sections.map((section) => (
-            <button
-              key={section}
-              onClick={() => scrollToSection(section)}
-              tabIndex={isMobileMenuOpen ? 0 : -1}
-              className={`w-full text-left py-4 !text-base ${navButtonClasses(section)}`}
-            >
-              {section.charAt(0).toUpperCase() + section.slice(1)}
-            </button>
-          ))}
+          {renderItems('block w-full text-left py-4 !text-base', isMobileMenuOpen ? 0 : -1)}
         </div>
       </div>
     </>
