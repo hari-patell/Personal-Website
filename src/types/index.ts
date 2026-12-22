@@ -38,3 +38,15 @@ export interface Experience {
   incoming?: boolean
   current?: boolean
 }
+
+export interface Post {
+  slug: string
+  title: string
+  /** YYYY-MM-DD */
+  date: string
+  description: string
+  draft: boolean
+  /** Estimated reading time */
+  minutes: number
+  html: string
+}

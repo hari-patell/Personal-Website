@@ -229,3 +229,141 @@ body {
   letter-spacing: 0.28em;
   text-transform: uppercase;
 }
+
+/* Blog post content — plain HTML compiled from Markdown, so it's styled by tag */
+.post-body {
+  @apply text-stone-700 dark:text-cream-200 leading-relaxed break-words;
+}
+
+.post-body > * + * {
+  @apply mt-6;
+}
+
+.post-body h1,
+.post-body h2,
+.post-body h3,
+.post-body h4 {
+  @apply font-serif font-medium leading-tight text-stone-900 dark:text-cream-100;
+}
+
+.post-body h1,
+.post-body h2 {
+  @apply mt-12 text-3xl;
+}
+
+.post-body h3 {
+  @apply mt-10 text-2xl;
+}
+
+.post-body h4 {
+  @apply mt-8 text-xl;
+}
+
+.post-body a {
+  @apply text-aegean dark:text-aegean-light underline underline-offset-4 decoration-1;
+}
+
+.post-body strong {
+  @apply font-semibold text-stone-900 dark:text-cream-100;
+}
+
+.post-body ul {
+  @apply list-disc pl-6;
+}
+
+.post-body ol {
+  @apply list-decimal pl-6;
+}
+
+.post-body li + li,
+.post-body li > ul,
+.post-body li > ol {
+  @apply mt-2;
+}
+
+.post-body blockquote {
+  @apply border-l border-stone-400 dark:border-stone-600 pl-6 font-serif italic text-lg;
+}
+
+.post-body blockquote > * + * {
+  @apply mt-4;
+}
+
+.post-body code {
+  @apply rounded bg-cream-300/60 dark:bg-stone-800 px-1.5 py-0.5 text-[0.875em];
+}
+
+.post-body pre {
+  @apply overflow-x-auto rounded-lg bg-cream-200 dark:bg-stone-800/60 border border-stone-300/70 dark:border-stone-700 p-4 text-sm;
+}
+
+.post-body pre::-webkit-scrollbar {
+  height: 6px;
+}
+
+.post-body pre::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.post-body pre code {
+  @apply bg-transparent dark:bg-transparent p-0 text-[1em];
+}
+
+.post-body img {
+  @apply mx-auto h-auto max-w-full rounded-lg;
+}
+
+.post-body figcaption {
+  @apply mt-3 text-center text-sm text-stone-500 dark:text-cream-400;
+}
+
+/* Code colors — a few muted tones; anything not listed keeps the text color */
+.post-body .hljs-comment,
+.post-body .hljs-quote {
+  @apply italic text-[#6B655F] dark:text-[#9C968E];
+}
+
+.post-body .hljs-keyword,
+.post-body .hljs-literal,
+.post-body .hljs-selector-tag,
+.post-body .hljs-name,
+.post-body .hljs-meta {
+  @apply text-aegean dark:text-aegean-light;
+}
+
+.post-body .hljs-string,
+.post-body .hljs-regexp,
+.post-body .hljs-addition {
+  @apply text-[#3D6638] dark:text-[#A9C49A];
+}
+
+.post-body .hljs-number,
+.post-body .hljs-symbol,
+.post-body .hljs-attr,
+.post-body .hljs-attribute {
+  @apply text-[#80530F] dark:text-[#D9B77E];
+}
+
+.post-body .hljs-title,
+.post-body .hljs-built_in,
+.post-body .hljs-type,
+.post-body .hljs-selector-class {
+  @apply text-[#6A4687] dark:text-[#C9B3E0];
+}
+
+.post-body .hljs-deletion {
+  @apply text-[#9B3A2E] dark:text-[#E3A196];
+}
+
+.post-body hr {
+  @apply my-12 border-stone-300 dark:border-stone-700;
+}
+
+.post-body table {
+  @apply block w-full overflow-x-auto text-sm;
+}
+
+.post-body th,
+.post-body td {
+  @apply border-b border-stone-300/70 dark:border-stone-700 py-2 pr-6 text-left;
+}
