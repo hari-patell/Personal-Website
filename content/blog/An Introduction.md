@@ -2,7 +2,6 @@
 title: An Introduction
 date: 2026-12-21
 description: An introduction to who I am, what I do, and why this blog exists
-draft: true
 ---
 
 It's 8:10 PM PST, and I've been awake since 4:30 AM EST. I'm writing this on a plane to Hawaii, where my family and I are headed for vacation.
